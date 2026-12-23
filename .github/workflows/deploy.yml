@@ -1,0 +1,36 @@
+name: Deploy
+# Every push to main checks and builds the site and uploads it to the unfriended.me bucket. AWS access comes from
+# GitHub's OIDC login into a role that only this repo's main branch can assume (terraform-cloud's
+# main/unfriended_me.tf), so no AWS keys are stored here.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::949665810427:role/unfriended-deploy
+          aws-region: eu-central-1
+      # The hashed files under _app/immutable never change, so browsers keep them for a year. Everything else
+      # (index.html above all) is checked again on every visit, so a deploy shows up at once.
+      - run: |
+          aws s3 sync build/_app/immutable s3://unfriended.me/_app/immutable --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync build s3://unfriended.me --exclude "_app/immutable/*" --cache-control "no-cache" --delete
