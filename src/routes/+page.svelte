@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { me, signInUrl } from '#lib/api.ts';
 
 	let checking = $state(true);
-	const failed = page.url.searchParams.get('signin') === 'failed';
+	let failed = $state(false);
 
 	// Signed in already: straight to the history.
 	onMount(async () => {
+		failed = new URLSearchParams(location.search).get('signin') === 'failed';
 		try {
 			if (await me()) return goto('/history', { replaceState: true });
 		} catch {
@@ -18,6 +18,23 @@
 	});
 </script>
 
+<svelte:head>
+	<title>Who unfriended me on Steam? · unfriended.me</title>
+	<meta
+		name="description"
+		content="Find out who unfriended you on Steam. Sign in with Steam, and unfriended.me checks your friends list every 6 hours and shows who left, who joined and whose account is gone. Free."
+	/>
+	<link rel="canonical" href="https://unfriended.me/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://unfriended.me/" />
+	<meta property="og:title" content="Who unfriended me on Steam?" />
+	<meta property="og:description" content="Sign in with Steam and see who left your friends list. Checked every 6 hours, free." />
+	<meta property="og:image" content="https://unfriended.me/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+</svelte:head>
+
 <section class="hero">
 	<h1>Who unfriended me on Steam?</h1>
 	<p class="lead">Sign in with Steam. Your friends list is checked every 6 hours, and every change shows up here.</p>
@@ -26,7 +43,7 @@
 		<p class="error">Signing in didn't work. Please try again.</p>
 	{/if}
 
-	<a class={["steam", checking && "hidden"]} href={signInUrl}>Sign in through Steam</a>
+	<a class={["steam", checking && "hidden"]} href={signInUrl} rel="external" data-sveltekit-reload>Sign in through Steam</a>
 </section>
 
 <section class="how">

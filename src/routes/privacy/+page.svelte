@@ -1,4 +1,11 @@
-<svelte:head><title>Privacy · unfriended.me</title></svelte:head>
+<svelte:head>
+	<title>Privacy · unfriended.me</title>
+	<meta
+		name="description"
+		content="What unfriended.me stores about you and your Steam friends list, where it comes from, and how to delete it."
+	/>
+	<link rel="canonical" href="https://unfriended.me/privacy" />
+</svelte:head>
 
 <h1>Privacy</h1>
 

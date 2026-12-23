@@ -70,6 +70,11 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Your history · unfriended.me</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
 {#if loading}
 	<p class="muted">Loading…</p>
 {:else if account}
