@@ -19,7 +19,7 @@
 </script>
 
 <section class="hero">
-	<h1>See who left your Steam friends list.</h1>
+	<h1>Who unfriended me on Steam?</h1>
 	<p class="lead">Sign in with Steam. Your friends list is checked every 6 hours, and every change shows up here.</p>
 
 	{#if failed}

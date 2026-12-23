@@ -2,6 +2,12 @@
 
 <h1>Privacy</h1>
 
+<h2>Who runs this</h2>
+<p>
+	unfriended.me is a one-person project by <a href="https://jane.berlin">jane.berlin</a>. It started as the Steam
+	friends tracker on my own site, and this is the same thing for anyone.
+</p>
+
 <h2>What is stored</h2>
 <ul>
 	<li>Your Steam id, Steam name and profile picture.</li>

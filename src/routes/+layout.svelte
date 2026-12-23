@@ -13,6 +13,7 @@
 	<header><a href="/" class="logo">unfriended<span>.me</span></a></header>
 	<main>{@render children()}</main>
 	<footer>
+		<span>Made by <a href="https://jane.berlin">jane.berlin</a></span>
 		<a href="/privacy">Privacy</a>
 		<span>Not affiliated with Valve or Steam</span>
 	</footer>
