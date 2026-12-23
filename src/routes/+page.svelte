@@ -4,11 +4,11 @@
 	import { me, signInUrl } from '#lib/api.ts';
 
 	let checking = $state(true);
-	let failed = $state(false);
+	let problem = $state('');
 
 	// Signed in already: straight to the history.
 	onMount(async () => {
-		failed = new URLSearchParams(location.search).get('signin') === 'failed';
+		problem = new URLSearchParams(location.search).get('signin') ?? '';
 		try {
 			if (await me()) return goto('/history', { replaceState: true });
 		} catch {
@@ -39,7 +39,9 @@
 	<h1>Who unfriended me on Steam?</h1>
 	<p class="lead">Sign in with Steam. Your friends list is checked every 6 hours, and every change shows up here.</p>
 
-	{#if failed}
+	{#if problem === 'busy'}
+		<p class="error">Too many sign-in attempts. Please wait a few minutes and try again.</p>
+	{:else if problem}
 		<p class="error">Signing in didn't work. Please try again.</p>
 	{/if}
 
