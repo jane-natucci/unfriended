@@ -22,13 +22,13 @@
 	<title>Who unfriended me on Steam? · unfriended.me</title>
 	<meta
 		name="description"
-		content="Find out who unfriended you on Steam. Sign in with Steam, and unfriended.me checks your friends list every 6 hours and shows who left, who joined and whose account is gone. Free."
+		content="Find out who unfriended you on Steam. Sign in with Steam, and unfriended.me checks your friends list every hour and shows who left, who joined and whose account is gone. Free."
 	/>
 	<link rel="canonical" href="https://unfriended.me/" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://unfriended.me/" />
 	<meta property="og:title" content="Who unfriended me on Steam?" />
-	<meta property="og:description" content="Sign in with Steam and see who left your friends list. Checked every 6 hours, free." />
+	<meta property="og:description" content="Sign in with Steam and see who left your friends list. Checked every hour, free." />
 	<meta property="og:image" content="https://unfriended.me/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
@@ -37,7 +37,7 @@
 
 <section class="hero">
 	<h1>Who unfriended me on Steam?</h1>
-	<p class="lead">Sign in with Steam. Your friends list is checked every 6 hours, and every change shows up here.</p>
+	<p class="lead">Sign in with Steam. Your friends list is checked every hour, and every change shows up here.</p>
 	<p class="plain">It can't see the past. Watching starts when you sign in, so your history stays empty until someone leaves or joins.</p>
 
 	{#if problem === 'busy'}

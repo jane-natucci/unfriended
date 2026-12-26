@@ -94,7 +94,7 @@
 	{#if account.list_private}
 		<p class="notice">
 			Steam won't show us your friends list, so we can't watch it yet. On Steam, open Edit Profile, then Privacy
-			Settings, and set both My profile and Friends List to Public. We try again every 6 hours, and watching starts as
+			Settings, and set both My profile and Friends List to Public. We try again every hour, and watching starts as
 			soon as Steam shows the list.
 		</p>
 	{/if}
@@ -105,7 +105,7 @@
 		{#if !account.list_private}
 			<p class="empty">
 				Nothing has changed yet. unfriended.me can't see the past, only what happens from now on. We're watching your
-				{account.friends_count} friends and look every 6 hours, so come back in a few days.
+				{account.friends_count} friends and look every hour, so come back in a few days.
 			</p>
 		{/if}
 	{:else}
