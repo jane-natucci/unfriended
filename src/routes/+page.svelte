@@ -38,6 +38,7 @@
 <section class="hero">
 	<h1>Who unfriended me on Steam?</h1>
 	<p class="lead">Sign in with Steam. Your friends list is checked every 6 hours, and every change shows up here.</p>
+	<p class="plain">It can't see the past. Watching starts when you sign in, so your history stays empty until someone leaves or joins.</p>
 
 	{#if problem === 'busy'}
 		<p class="error">Too many sign-in attempts. Please wait a few minutes and try again.</p>
@@ -53,7 +54,7 @@
 	<ul>
 		<li>You sign in on Steam's own page. Your password never comes here.</li>
 		<li>The first check notes who is on your list. From then on you see who left, who joined, and whose account is gone.</li>
-		<li>Your friends list has to be public on Steam (Edit Profile, Privacy Settings, Friends List: Public).</li>
+		<li>Your profile and your friends list have to be public on Steam (Edit Profile, Privacy Settings, My profile: Public and Friends List: Public).</li>
 		<li>Steam doesn't say who ended a friendship, only that it ended.</li>
 	</ul>
 </section>
@@ -70,6 +71,9 @@
 	.lead {
 		color: var(--muted);
 		font-size: 18px;
+		margin: 0 0 12px;
+	}
+	.plain {
 		margin: 0 0 28px;
 	}
 	.steam {

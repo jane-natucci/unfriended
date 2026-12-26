@@ -83,7 +83,7 @@
 		<div>
 			<h1><a href={account.profile_url}>{account.persona_name ?? account.steam_id}</a></h1>
 			<p class="muted">
-				{account.friends_count} friends, watched since {day(account.tracking_since)}.
+				{#if account.list_private}Friends list hidden on Steam.{:else}{account.friends_count} friends, watched since {day(account.tracking_since)}.{/if}
 				{#if account.last_checked_at}
 					Checked {fromNow(account.last_checked_at)}{#if account.next_check_at}, next check {fromNow(account.next_check_at)}{/if}.
 				{/if}
@@ -93,18 +93,21 @@
 
 	{#if account.list_private}
 		<p class="notice">
-			Steam won't show your friends list, so it can't be checked. On Steam, open Edit Profile, then Privacy Settings,
-			and set Friends List to Public. The next check picks it up.
+			Steam won't show us your friends list, so we can't watch it yet. On Steam, open Edit Profile, then Privacy
+			Settings, and set both My profile and Friends List to Public. We try again every 6 hours, and watching starts as
+			soon as Steam shows the list.
 		</p>
 	{/if}
 
 	{#if error}<p class="error">{error}</p>{/if}
 
 	{#if list.length === 0}
-		<p class="empty">
-			Nothing has changed yet. Your friends list was noted on {day(account.tracking_since)}, and from now on everyone who
-			leaves or joins shows up here.
-		</p>
+		{#if !account.list_private}
+			<p class="empty">
+				Nothing has changed yet. unfriended.me can't see the past, only what happens from now on. We're watching your
+				{account.friends_count} friends and look every 6 hours, so come back in a few days.
+			</p>
+		{/if}
 	{:else}
 		{#each days as group (group.day)}
 			<h2>{group.day}</h2>
