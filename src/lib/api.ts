@@ -24,11 +24,12 @@ const BASE = '/api/unfriended';
 
 export const signInUrl = `${BASE}/session/start`;
 
-async function request(method: string, path: string): Promise<Response> {
+async function request(method: string, path: string, body?: object): Promise<Response> {
 	// Anything that changes something carries this header: the API refuses those requests without it, which is what
 	// stops other sites from sending them.
 	const headers: Record<string, string> = method === 'GET' ? {} : { 'X-Unfriended': '1' };
-	return fetch(`${BASE}${path}`, { method, headers, credentials: 'same-origin' });
+	if (body) headers['Content-Type'] = 'application/json';
+	return fetch(`${BASE}${path}`, { method, headers, credentials: 'same-origin', body: body && JSON.stringify(body) });
 }
 
 // The signed-in account, or null when nobody is signed in.
@@ -51,5 +52,13 @@ export async function signOut(): Promise<void> {
 
 export async function deleteAccount(): Promise<void> {
 	const response = await request('DELETE', '/me');
+	if (!response.ok) throw new Error(`The server answered ${response.status}`);
+}
+
+// The contact page's feedback form. Only for signed-in people, at most a few messages in 10 minutes.
+export const FEEDBACK_MAX_LENGTH = 2000;
+
+export async function sendFeedback(message: string): Promise<void> {
+	const response = await request('POST', '/feedback', { message });
 	if (!response.ok) throw new Error(`The server answered ${response.status}`);
 }

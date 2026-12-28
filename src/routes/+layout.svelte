@@ -14,6 +14,7 @@
 	<main>{@render children()}</main>
 	<footer>
 		<span>Made by <a href="https://jane.berlin">jane.berlin</a></span>
+		<a href="/contact">Contact</a>
 		<a href="/privacy">Privacy</a>
 		<span>Not affiliated with Valve or Steam</span>
 	</footer>

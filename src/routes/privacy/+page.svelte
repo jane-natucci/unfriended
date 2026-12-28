@@ -20,6 +20,7 @@
 	<li>Your Steam id, Steam name and profile picture.</li>
 	<li>Your friends list as Steam shows it: each friend's Steam id, name, profile picture and since when you are friends.</li>
 	<li>The changes to that list: who left or joined, and when it was noticed.</li>
+	<li>Messages you send from the contact page, with your Steam id and name.</li>
 </ul>
 <p>No password, no email address, nothing from your games.</p>
 
@@ -34,8 +35,8 @@
 
 <h2>Deleting it</h2>
 <p>
-	"Delete my account" on your history page removes your account and everything stored about your friends list, right
-	away.
+	"Delete my account" on the <a href="/contact">contact page</a> removes your account and everything stored about
+	your friends list, right away. Feedback you sent from there stays with me, so I can still read it.
 </p>
 
 <style>

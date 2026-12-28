@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { deleteAccount, events, me, signOut, type Account, type FriendEvent } from '#lib/api.ts';
+	import { events, me, signOut, type Account, type FriendEvent } from '#lib/api.ts';
 	import { clock, day, fromNow } from '#lib/time.ts';
 
 	let account = $state<Account | null>(null);
@@ -10,7 +10,6 @@
 	let loading = $state(true);
 	let loadingMore = $state(false);
 	let error = $state('');
-	let confirmingDelete = $state(false);
 
 	const LABELS: Record<FriendEvent['kind'], string> = {
 		unfriended: 'is no longer your friend',
@@ -58,15 +57,6 @@
 	async function leave() {
 		await signOut();
 		goto('/');
-	}
-
-	async function remove() {
-		try {
-			await deleteAccount();
-			goto('/');
-		} catch {
-			error = "Couldn't delete your account. Please try again.";
-		}
 	}
 </script>
 
@@ -135,15 +125,6 @@
 
 	<section class="account">
 		<button class="quiet" onclick={leave}>Sign out</button>
-		{#if confirmingDelete}
-			<span class="confirm">
-				This deletes your account and everything stored about your friends list.
-				<button class="danger" onclick={remove}>Yes, delete it</button>
-				<button class="quiet" onclick={() => (confirmingDelete = false)}>Keep it</button>
-			</span>
-		{:else}
-			<button class="quiet" onclick={() => (confirmingDelete = true)}>Delete my account</button>
-		{/if}
 	</section>
 {:else if error}
 	<p class="error">{error}</p>
@@ -256,17 +237,5 @@
 	}
 	.quiet:hover {
 		color: var(--text);
-	}
-	.danger {
-		background: var(--left);
-		border: 0;
-		color: #fff;
-		padding: 6px 12px;
-		border-radius: 4px;
-		cursor: pointer;
-		margin: 0 8px;
-	}
-	.confirm {
-		color: var(--muted);
 	}
 </style>

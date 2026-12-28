@@ -50,6 +50,7 @@ export function mockApi() {
 						last_checked_at: hours(2),
 						next_check_at: hours(-4)
 					});
+				if (path === '/feedback' && req.method === 'POST') return json(201);
 				if (path === '/events') return json(200, { events: mode === 'empty' ? [] : events, next_before: null });
 				json(404, { error: 'not_found' });
 			});
